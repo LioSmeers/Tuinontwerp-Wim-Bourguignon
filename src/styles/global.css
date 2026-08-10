@@ -1037,7 +1037,7 @@ button {
   margin-top: clamp(2rem, 4vw, 3.5rem);
   color: rgba(245, 241, 232, 0.66);
   border-top: 1px solid rgba(245, 241, 232, 0.22);
-  font-size: 0.82rem;
+  font-size: clamp(0.95rem, 1vw, 1.06rem);
   line-height: 1.45;
 }
 
