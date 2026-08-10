@@ -1,6 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
+import logo from "../../assets/Tuinontwerp-Wim-Bourguignon-logo-HD.png";
 import servicePlantingImage from "../../assets/pexels-alinaskazka-16647094.jpg";
 import serviceTotalImage from "../../assets/pexels-katetrifo-4131025.jpg";
 import serviceDesignImage from "../../assets/pexels-perqued-13041129.jpg";
@@ -141,7 +142,98 @@ const services = [
           </div>
         </div>
       </section>
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="contact-inner">
+          <div class="contact-heading contact-reveal">
+            <p class="section-kicker">CONTACT</p>
+            <h2 id="contact-title">Een tuin in gedachten?</h2>
+            <p>
+              Vertel ons kort over uw wensen. We nemen persoonlijk contact op om de
+              mogelijkheden te bespreken.
+            </p>
+          </div>
+
+          <div class="contact-layout">
+            <address class="contact-details contact-reveal" style="--contact-delay: 100ms">
+              <a href="tel:+32474610212">
+                <span>Telefoon</span>
+                +32 474 61 02 12
+              </a>
+              <a href="https://wa.me/32474610212">
+                <span>WhatsApp</span>
+                +32 474 61 02 12
+              </a>
+              <a href="mailto:Wim.bourguignon@gmail.com">
+                <span>E-mail</span>
+                Wim.bourguignon@gmail.com
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Gotemstraat%2050%2C%203840%20Gotem">
+                <span>Adres</span>
+                Gotemstraat 50, 3840 Gotem
+              </a>
+            </address>
+
+            <form class="contact-form contact-reveal" data-contact-form style="--contact-delay: 200ms">
+              <label>
+                <span>Naam</span>
+                <input type="text" name="name" autocomplete="name" required />
+              </label>
+              <label>
+                <span>E-mail</span>
+                <input type="email" name="email" autocomplete="email" required />
+              </label>
+              <label>
+                <span>Telefoon</span>
+                <input type="tel" name="phone" autocomplete="tel" />
+              </label>
+              <label class="message-field">
+                <span>Bericht</span>
+                <textarea name="message" rows="5" required></textarea>
+              </label>
+              <button class="submit-button" type="submit">Verstuur aanvraag</button>
+              <p class="form-status" role="status" aria-live="polite" data-contact-status></p>
+            </form>
+          </div>
+        </div>
+      </section>
     </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="footer-logo-link" href="/" aria-label="Tuinontwerp Wim Bourguignon">
+            <img
+              class="footer-logo"
+              src={logo.src}
+              width={logo.width}
+              height={logo.height}
+              alt="Tuinontwerp Wim Bourguignon"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <p>Tijdloze tuinen, persoonlijk ontworpen.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footernavigatie">
+          <a href="#aanpak">Aanpak</a>
+          <a href="#diensten">Diensten</a>
+          <a href="#over">Over</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <address class="footer-contact">
+          <a href="tel:+32474610212">+32 474 61 02 12</a>
+          <a href="mailto:Wim.bourguignon@gmail.com">Wim.bourguignon@gmail.com</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Gotemstraat%2050%2C%203840%20Gotem">
+            Gotemstraat 50, 3840 Gotem
+          </a>
+        </address>
+
+        <div class="footer-bottom">
+          <p>© 2026 Tuinontwerp Wim Bourguignon</p>
+        </div>
+      </div>
+    </footer>
     <script>
       document.documentElement.classList.add("supports-reveal");
 
@@ -253,6 +345,38 @@ const services = [
 
         aboutItems.forEach((item) => aboutObserver.observe(item));
       }
+    </script>
+    <script>
+      document.documentElement.classList.add("supports-reveal");
+
+      const contactReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const contactItems = document.querySelectorAll(".contact-reveal");
+      const contactForm = document.querySelector("[data-contact-form]");
+      const contactStatus = document.querySelector("[data-contact-status]");
+
+      if (contactReducedMotion.matches) {
+        contactItems.forEach((item) => item.classList.add("is-visible"));
+      } else {
+        const contactObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                contactObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.16 }
+        );
+
+        contactItems.forEach((item) => contactObserver.observe(item));
+      }
+
+      contactForm?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        contactStatus.textContent =
+          "Bedankt. Dit formulier is tijdelijk; uw aanvraag werd nog niet verzonden.";
+      });
     </script>
   </body>
 </html>
