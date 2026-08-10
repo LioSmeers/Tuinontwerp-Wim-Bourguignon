@@ -1,0 +1,76 @@
+---
+import logo from "../../assets/Tuinontwerp-Wim-Bourguignon-logo-HD.png";
+
+const navItems = [
+  { label: "Aanpak", href: "#aanpak" },
+  { label: "Diensten", href: "#diensten" },
+  { label: "Projecten", href: "#projecten" },
+  { label: "Over", href: "#over" },
+  { label: "Contact", href: "#contact" }
+];
+---
+
+<header class="site-header" data-header>
+  <a class="brand" href="/" aria-label="Tuinontwerp Wim Bourguignon">
+    <img
+      class="brand-logo"
+      src={logo.src}
+      width={logo.width}
+      height={logo.height}
+      alt="Tuinontwerp Wim Bourguignon"
+    />
+  </a>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Menu openen"
+    aria-expanded="false"
+    aria-controls="primary-navigation"
+    data-menu-toggle
+  >
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="primary-nav" id="primary-navigation" aria-label="Hoofdnavigatie" data-nav>
+    {
+      navItems.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))
+    }
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector("[data-header]");
+  const toggle = document.querySelector("[data-menu-toggle]");
+  const nav = document.querySelector("[data-nav]");
+
+  const setScrolledState = () => {
+    header?.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+
+  const closeMenu = () => {
+    header?.classList.remove("is-open");
+    toggle?.setAttribute("aria-expanded", "false");
+    toggle?.setAttribute("aria-label", "Menu openen");
+  };
+
+  const toggleMenu = () => {
+    const isOpen = header?.classList.toggle("is-open") ?? false;
+    toggle?.setAttribute("aria-expanded", String(isOpen));
+    toggle?.setAttribute("aria-label", isOpen ? "Menu sluiten" : "Menu openen");
+  };
+
+  setScrolledState();
+  window.addEventListener("scroll", setScrolledState, { passive: true });
+  toggle?.addEventListener("click", toggleMenu);
+  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+</script>
