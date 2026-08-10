@@ -615,6 +615,159 @@ button {
   transform: translateX(101%);
 }
 
+.about-section {
+  padding: clamp(5.5rem, 10vw, 9.5rem) var(--page-gutter);
+  color: var(--color-cream);
+  background: var(--color-green);
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.68fr) minmax(18rem, 0.32fr);
+  gap: clamp(2.5rem, 8vw, 8rem);
+  align-items: stretch;
+  width: min(100%, 1220px);
+  margin: 0 auto;
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about-kicker {
+  margin: 0 0 clamp(1.35rem, 2.4vw, 2rem);
+  color: var(--color-sand);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.35;
+}
+
+.about-copy h2 {
+  max-width: 850px;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.7rem, 6vw, 6.2rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.98;
+}
+
+.about-text {
+  max-width: 680px;
+  margin: clamp(1.75rem, 3.4vw, 3rem) 0 0;
+  color: rgba(245, 241, 232, 0.9);
+  font-size: clamp(1.08rem, 1.55vw, 1.32rem);
+  line-height: 1.76;
+}
+
+.about-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: clamp(2rem, 3.5vw, 3rem);
+  color: var(--color-cream);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.about-link::before {
+  content: "->";
+  color: var(--color-sand);
+  font-weight: 700;
+  transform: translateY(-0.02rem);
+  transition: transform 220ms ease;
+}
+
+.about-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.45rem;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: var(--color-sand);
+  transform: scaleX(0.45);
+  transform-origin: left center;
+  transition: transform 220ms ease;
+}
+
+.about-link:hover::after {
+  transform: scaleX(1);
+}
+
+.about-link:hover::before {
+  transform: translate(0.18rem, -0.02rem);
+}
+
+.about-link:focus-visible {
+  outline: 2px solid var(--color-sand);
+  outline-offset: 5px;
+}
+
+.about-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: clamp(28rem, 40vw, 38rem);
+  overflow: hidden;
+  padding: clamp(2rem, 4vw, 3.4rem) 0 clamp(2rem, 4vw, 3.4rem) clamp(1.5rem, 3vw, 3rem);
+  border-top: 1px solid rgba(245, 241, 232, 0.28);
+  border-bottom: 1px solid rgba(245, 241, 232, 0.28);
+  border-left: 1px solid rgba(245, 241, 232, 0.24);
+}
+
+.about-year {
+  max-width: 7.5ch;
+  margin: 0;
+  color: var(--color-cream);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(4rem, 7vw, 7.4rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+
+.about-values {
+  display: grid;
+  gap: 0;
+  padding: clamp(2.2rem, 4vw, 3.4rem) 0 0;
+  margin: clamp(2.2rem, 4vw, 3.4rem) 0 0;
+  color: rgba(245, 241, 232, 0.9);
+  border-top: 1px solid rgba(245, 241, 232, 0.28);
+  list-style: none;
+}
+
+.about-values li {
+  padding: 1.05rem 0;
+  border-bottom: 1px solid rgba(245, 241, 232, 0.18);
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.supports-reveal .about-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 760ms cubic-bezier(0.19, 1, 0.22, 1),
+    transform 760ms cubic-bezier(0.19, 1, 0.22, 1);
+  transition-delay: var(--about-delay, 0ms);
+}
+
+.supports-reveal .about-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -667,6 +820,11 @@ button {
 
   .service-media img,
   .service-media:hover img {
+    transform: none;
+  }
+
+  .supports-reveal .about-reveal {
+    opacity: 1;
     transform: none;
   }
 }
@@ -827,6 +985,20 @@ button {
     min-height: auto;
     aspect-ratio: 4 / 5;
   }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: clamp(3rem, 10vw, 4.5rem);
+  }
+
+  .about-aside {
+    min-height: auto;
+    padding-top: clamp(2rem, 8vw, 3.5rem);
+    padding-left: 0;
+    border-top: 1px solid rgba(245, 241, 232, 0.18);
+    border-left: 0;
+  }
+
 }
 
 @media (max-width: 560px) {

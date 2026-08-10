@@ -116,6 +116,31 @@ const services = [
           </div>
         </div>
       </section>
+      <section class="about-section" id="over" aria-labelledby="over-title">
+        <div class="about-inner">
+          <div class="about-copy">
+            <p class="about-kicker about-reveal" style="--about-delay: 0ms">OVER WIM</p>
+            <h2 class="about-reveal" id="over-title" style="--about-delay: 100ms">
+              Een tuin begint met goed luisteren.
+            </h2>
+            <p class="about-text about-reveal" style="--about-delay: 200ms">
+              Sinds 2011 ontwerpt Wim Bourguignon tuinen die aansluiten bij de woning,
+              omgeving en manier van leven. Elk ontwerp ontstaat vanuit persoonlijk contact,
+              heldere keuzes en aandacht voor jarenlang gebruik.
+            </p>
+            <a class="about-link about-reveal" href="#contact" style="--about-delay: 300ms">Maak kennis</a>
+          </div>
+
+          <div class="about-aside about-reveal" style="--about-delay: 400ms">
+            <p class="about-year">Sinds 2011</p>
+            <ul class="about-values" aria-label="Kernwaarden">
+              <li>Persoonlijk ontwerp</li>
+              <li>Heldere begeleiding</li>
+              <li>Tijdloze keuzes</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
     <script>
       document.documentElement.classList.add("supports-reveal");
@@ -203,6 +228,30 @@ const services = [
         );
 
         serviceItems.forEach((item) => servicesObserver.observe(item));
+      }
+    </script>
+    <script>
+      document.documentElement.classList.add("supports-reveal");
+
+      const aboutReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const aboutItems = document.querySelectorAll(".about-reveal");
+
+      if (aboutReducedMotion.matches) {
+        aboutItems.forEach((item) => item.classList.add("is-visible"));
+      } else {
+        const aboutObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                aboutObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.18 }
+        );
+
+        aboutItems.forEach((item) => aboutObserver.observe(item));
       }
     </script>
   </body>
