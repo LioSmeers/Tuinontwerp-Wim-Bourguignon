@@ -2,30 +2,53 @@
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import logo from "../../assets/Tuinontwerp-Wim-Bourguignon-logo-HD.png";
-import servicePlantingImage from "../../assets/pexels-alinaskazka-16647094.jpg";
-import serviceTotalImage from "../../assets/pexels-katetrifo-4131025.jpg";
-import serviceDesignImage from "../../assets/pexels-perqued-13041129.jpg";
+import servicePlantingImage from "../../assets/projecten/dienst-beplanting-border.jpg";
+import serviceTotalImage from "../../assets/projecten/dienst-totaalproject.jpg";
+import serviceDesignImage from "../../assets/projecten/dienst-ontwerp-plan.jpg";
+import projectTrapAsters from "../../assets/projecten/project-trap-asters.jpg";
+import projectPadPoort from "../../assets/projecten/project-pad-poort.jpg";
+import projectHagenGazon from "../../assets/projecten/project-hagen-gazon.jpg";
+import projectBuxusDoorkijk from "../../assets/projecten/project-buxus-doorkijk.jpg";
+import projectModerneVoortuin from "../../assets/projecten/project-moderne-voortuin.jpg";
+import projectBloeiendeBorder from "../../assets/projecten/project-bloeiende-border.jpg";
+import projectPadBuxus from "../../assets/projecten/project-pad-buxus.jpg";
+import projectBorderWeelderig from "../../assets/projecten/project-border-weelderig.jpg";
+import projectTerras from "../../assets/projecten/project-terras-plantenbakken.jpg";
+import beforeImage from "../../assets/projecten/voorna-na-aanplant.jpg";
+import afterImage from "../../assets/projecten/voorna-ingegroeid.jpg";
 import "../styles/global.css";
 
 const services = [
   {
     title: "Tuinontwerp",
     image: serviceDesignImage,
-    alt: "Rustige tuin met verfijnde groenstructuren en een beschut terras",
+    alt: "Ontwerpplan van een privétuin door Tuinontwerp Wim Bourguignon",
     text: "Een doordacht ontwerp vertaalt uw wensen, woning en omgeving naar een helder plan met ritme, zichtlijnen en tijdloze rust."
   },
   {
     title: "Beplanting en groenaanleg",
     image: servicePlantingImage,
-    alt: "Zachte beplanting met natuurlijke texturen en witte bloemen",
+    alt: "Border met salie, siergrassen en een Japanse esdoorn in herfstkleur",
     text: "Met zorgvuldig gekozen planten krijgt de tuin karakter door elk seizoen heen, van structuur en volume tot geur, kleur en beweging."
   },
   {
     title: "Totaalproject",
     image: serviceTotalImage,
-    alt: "Premium buitenruimte met verzorgde aanleg en groen rondom de woning",
+    alt: "Natuurstenen pad met verlichting en borders langs een woning",
     text: "Van eerste schets tot oplevering wordt het volledige traject bewaakt, zodat ontwerp, materialen en uitvoering mooi samenvallen."
   }
+];
+
+const projects = [
+  { image: projectTrapAsters, alt: "Kasseitrap met cortenstalen treden tussen asters en buxus" },
+  { image: projectPadPoort, alt: "Kasseipad naar een poort in de haag met een verlichte bol" },
+  { image: projectHagenGazon, alt: "Gazon omsloten door strak geschoren hagen en leilinden" },
+  { image: projectBuxusDoorkijk, alt: "Doorkijk tussen twee buxusbollen naar een gazon" },
+  { image: projectModerneVoortuin, alt: "Ingegroeide voortuin met grassen en vaste planten bij een moderne woning" },
+  { image: projectBloeiendeBorder, alt: "Bloeiende border met gaura en verbena" },
+  { image: projectPadBuxus, alt: "Natuurstenen pad tussen golvende buxusvormen" },
+  { image: projectBorderWeelderig, alt: "Weelderige border met vaste planten en heesters" },
+  { image: projectTerras, alt: "Terras met stalen plantenbakken en vaste planten" }
 ];
 ---
 
@@ -38,6 +61,7 @@ const services = [
       name="description"
       content="Tijdloze tuinontwerpen en volledige realisaties door Tuinontwerp Wim Bourguignon."
     />
+    <link rel="preload" href="/fonts/caveat-600-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/png" href={logo.src} />
     <title>Tuinontwerp Wim Bourguignon</title>
   </head>
@@ -87,7 +111,7 @@ const services = [
       </section>
       <section class="services-section" id="diensten" aria-labelledby="diensten-title">
         <div class="services-inner">
-          <div class="services-heading services-reveal">
+          <div class="projects-heading services-reveal">
             <p class="section-kicker">ONZE DIENSTEN</p>
             <h2 id="diensten-title">Van ontwerp tot volledige realisatie.</h2>
           </div>
@@ -115,6 +139,78 @@ const services = [
                 </article>
               ))
             }
+          </div>
+        </div>
+      </section>
+      <section class="projects-section" id="projecten" aria-labelledby="projecten-title">
+        <div class="services-inner">
+          <div class="projects-heading services-reveal">
+            <p class="section-kicker">PROJECTEN</p>
+            <h2 id="projecten-title">Tuinen die we ontwierpen en aanlegden.</h2>
+          </div>
+
+          <ul class="projects-grid">
+            {
+              projects.map((project, index) => (
+                <li class="project-item services-reveal" style={`--service-delay: ${(index % 3) * 100}ms`}>
+                  <img
+                    src={project.image.src}
+                    width={project.image.width}
+                    height={project.image.height}
+                    alt={project.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="before-after services-reveal">
+            <div class="before-after-copy">
+              <p class="section-kicker">VOOR EN NA</p>
+              <h3>Van aanplant tot ingegroeide tuin.</h3>
+              <p>Dezelfde voortuin, kort na de aanplant en eens de beplanting zich gezet heeft.</p>
+            </div>
+            <div class="before-after-media">
+              <p class="before-after-note" aria-hidden="true">
+                <span class="before-after-word">Groei</span>
+                <svg class="before-after-arrow before-after-arrow-side" viewBox="0 0 120 70" fill="none">
+                  <path pathLength="1" d="M4 10c18-8 40-6 56 6 14 10 22 26 36 34 6 3 12 5 18 5" />
+                  <path pathLength="1" class="before-after-arrow-head" d="M102 44c4 4 9 8 13 11-5 3-10 5-15 7" />
+                </svg>
+                <svg class="before-after-arrow before-after-arrow-down" viewBox="0 0 64 72" fill="none">
+                  <path pathLength="1" d="M12 4c-5 14-4 28 4 40 5 8 11 15 16 24" />
+                  <path pathLength="1" class="before-after-arrow-head" d="M22 60c3 3 7 6 10 9 2-5 5-9 8-12" />
+                </svg>
+              </p>
+              <figure class="before-after-wipe" data-before-after tabindex="0" aria-label="Voor en na: beweeg over of tik op de foto om de ingegroeide tuin te zien">
+                <div class="before-after-layer">
+                  <img
+                    src={beforeImage.src}
+                    width={beforeImage.width}
+                    height={beforeImage.height}
+                    alt="Voortuin kort na de aanplant, met jonge planten in kale schors"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="before-after-layer before-after-after">
+                  <img
+                    src={afterImage.src}
+                    width={afterImage.width}
+                    height={afterImage.height}
+                    alt="Dezelfde voortuin ingegroeid, met zonnehoed, verbena en siergrassen"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="before-after-badge" aria-hidden="true">
+                  <span class="before-after-state before-after-state-before">Voor · na aanplant</span>
+                  <span class="before-after-state before-after-state-after">Na · ingegroeid</span>
+                </div>
+              </figure>
+            </div>
           </div>
         </div>
       </section>
@@ -154,47 +250,24 @@ const services = [
             </p>
           </div>
 
-          <div class="contact-layout">
-            <address class="contact-details contact-reveal" style="--contact-delay: 100ms">
-              <a href="tel:+32474610212">
-                <span>Telefoon</span>
-                +32 474 61 02 12
-              </a>
-              <a href="https://wa.me/32474610212">
-                <span>WhatsApp</span>
-                +32 474 61 02 12
-              </a>
-              <a href="mailto:Wim.bourguignon@gmail.com">
-                <span>E-mail</span>
-                Wim.bourguignon@gmail.com
-              </a>
-              <a href="https://www.google.com/maps/search/?api=1&query=Gotemstraat%2050%2C%203840%20Gotem">
-                <span>Adres</span>
-                Gotemstraat 50, 3840 Gotem
-              </a>
-            </address>
-
-            <form class="contact-form contact-reveal" data-contact-form style="--contact-delay: 200ms">
-              <label>
-                <span>Naam</span>
-                <input type="text" name="name" autocomplete="name" required />
-              </label>
-              <label>
-                <span>E-mail</span>
-                <input type="email" name="email" autocomplete="email" required />
-              </label>
-              <label>
-                <span>Telefoon</span>
-                <input type="tel" name="phone" autocomplete="tel" />
-              </label>
-              <label class="message-field">
-                <span>Bericht</span>
-                <textarea name="message" rows="5" required></textarea>
-              </label>
-              <button class="submit-button" type="submit">Verstuur aanvraag</button>
-              <p class="form-status" role="status" aria-live="polite" data-contact-status></p>
-            </form>
-          </div>
+          <address class="contact-details contact-reveal" style="--contact-delay: 100ms">
+            <a href="tel:+32474610212">
+              <span>Telefoon</span>
+              +32 474 61 02 12
+            </a>
+            <a href="https://wa.me/32474610212">
+              <span>WhatsApp</span>
+              +32 474 61 02 12
+            </a>
+            <a href="mailto:Wim.bourguignon@gmail.com">
+              <span>E-mail</span>
+              Wim.bourguignon@gmail.com
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Gotemstraat%2050%2C%203840%20Gotem">
+              <span>Adres</span>
+              Gotemstraat 50, 3840 Gotem
+            </a>
+          </address>
         </div>
       </section>
     </main>
@@ -325,6 +398,16 @@ const services = [
       }
     </script>
     <script>
+      // Touch has no hover: a tap toggles between before and after.
+      const reveal = document.querySelector("[data-before-after]");
+
+      if (reveal) {
+        reveal.addEventListener("click", (event) => {
+          if (event.pointerType !== "mouse") reveal.classList.toggle("is-revealing");
+        });
+      }
+    </script>
+    <script>
       document.documentElement.classList.add("supports-reveal");
 
       const aboutReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -353,8 +436,6 @@ const services = [
 
       const contactReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const contactItems = document.querySelectorAll(".contact-reveal");
-      const contactForm = document.querySelector("[data-contact-form]");
-      const contactStatus = document.querySelector("[data-contact-status]");
 
       if (contactReducedMotion.matches) {
         contactItems.forEach((item) => item.classList.add("is-visible"));
@@ -373,12 +454,6 @@ const services = [
 
         contactItems.forEach((item) => contactObserver.observe(item));
       }
-
-      contactForm?.addEventListener("submit", (event) => {
-        event.preventDefault();
-        contactStatus.textContent =
-          "Bedankt. Dit formulier is tijdelijk; uw aanvraag werd nog niet verzonden.";
-      });
     </script>
   </body>
 </html>
