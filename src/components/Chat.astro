@@ -1,0 +1,158 @@
+---
+const endpoint = import.meta.env.PUBLIC_CHAT_URL;
+---
+
+{
+  endpoint && (
+    <div class="chat" data-chat data-endpoint={endpoint}>
+      <dialog class="chat-panel" id="chat-panel" aria-labelledby="chat-title" data-chat-panel>
+        <div class="chat-head">
+          <svg class="chat-sprout" viewBox="0 0 32 32" aria-hidden="true">
+            <path class="chat-sprout-stem" pathLength="1" d="M16 29c.6-5-.8-9 .3-15" />
+            <path class="chat-sprout-leaf" d="M16.2 15C10 15.5 6 12 5.5 5.5 12 5.5 16 9 16.2 15z" />
+            <path class="chat-sprout-leaf" d="M16 20c.4-5 4-8 10.5-8C26 17.5 22 20.5 16 20z" />
+          </svg>
+          <div class="chat-name">
+            <h2 id="chat-title">Spriet</h2>
+            <p>Wims digitale tuinhulp. AI, kan fouten maken</p>
+          </div>
+          <button class="chat-close" type="button" aria-label="Chat sluiten" data-chat-close>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+
+        <div class="chat-log" role="log" tabindex="0" aria-label="Gesprek" data-chat-log>
+          <p class="chat-message">Dag, ik ben Spriet, Wims digitale tuinhulp. Snoeien kan ik niet, want ik heb geen handen. Vragen beantwoorden wel. Hoe ligt uw tuin erbij?</p>
+          <div class="chat-suggestions" data-chat-suggestions>
+            <button type="button">Hoe verloopt een project?</button>
+            <button type="button">Mijn tuin is een jungle</button>
+            <button type="button">Hoe maak ik een afspraak?</button>
+          </div>
+        </div>
+
+        <form class="chat-form" data-chat-form>
+          <input
+            type="text"
+            name="question"
+            maxlength="600"
+            autocomplete="off"
+            enterkeyhint="send"
+            placeholder="Typ uw vraag"
+            aria-label="Uw vraag"
+            required
+          />
+          <button type="submit" aria-label="Versturen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+          </button>
+        </form>
+
+        <p class="chat-contact">
+          Liever Wim zelf?
+          <a href="https://wa.me/32474610212">WhatsApp</a>
+          <a href="tel:+32474610212">Bellen</a>
+          <a href="mailto:Wim.bourguignon@gmail.com">Mailen</a>
+        </p>
+      </dialog>
+
+      <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-toggle>
+        Vraag het aan Spriet
+      </button>
+    </div>
+  )
+}
+
+<script>
+  const chat = document.querySelector<HTMLElement>("[data-chat]");
+
+  if (chat) {
+    const find = <T extends HTMLElement>(name: string) => chat.querySelector<T>(`[data-chat-${name}]`)!;
+    const panel = find<HTMLDialogElement>("panel");
+    const toggle = find<HTMLButtonElement>("toggle");
+    const log = find("log");
+    const suggestions = find("suggestions");
+    const form = find<HTMLFormElement>("form");
+    const input = form.querySelector("input")!;
+    const submit = form.querySelector("button")!;
+    const history: { role: string; content: string }[] = [];
+    const failed = "Er zit even een knoop in mijn wortels. Bel, app of mail Wim gerust via de links hieronder.";
+
+    const setOpen = (open: boolean) => {
+      if (open) {
+        panel.show();
+        // Op een telefoon zou focus meteen het toetsenbord over het gesprek schuiven.
+        if (window.matchMedia("(hover: hover)").matches) input.focus();
+      } else {
+        panel.close();
+        toggle.focus();
+      }
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+
+    const addMessage = (text: string, own = false) => {
+      const message = document.createElement("p");
+      message.className = own ? "chat-message chat-message-own" : "chat-message";
+      message.textContent = text;
+      log.append(message);
+      log.scrollTop = log.scrollHeight;
+      return message;
+    };
+
+    const ask = async (question: string) => {
+      if (!question || submit.disabled) return;
+      submit.disabled = true;
+      suggestions.remove();
+      addMessage(question, true);
+      const reply = addMessage("");
+      reply.classList.add("is-waiting");
+      reply.append(panel.querySelector(".chat-sprout")!.cloneNode(true));
+      log.setAttribute("aria-busy", "true");
+
+      let answer = "";
+      try {
+        const response = await fetch(chat.dataset.endpoint!, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          // De server aanvaardt 15 berichten: 7 eerdere vragen met antwoord plus de nieuwe.
+          body: JSON.stringify({ messages: [...history.slice(-14), { role: "user", content: question }] })
+        });
+        if (!response.ok || !response.body) throw new Error(String(response.status));
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          answer += decoder.decode(value, { stream: true });
+          const atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 48;
+          reply.classList.remove("is-waiting");
+          reply.textContent = answer;
+          if (atEnd) log.scrollTop = log.scrollHeight;
+        }
+        if (!answer.trim()) throw new Error("leeg antwoord");
+        history.push({ role: "user", content: question }, { role: "assistant", content: answer });
+      } catch {
+        reply.classList.remove("is-waiting");
+        reply.textContent = answer ? `${answer}\n\n${failed}` : failed;
+        log.scrollTop = log.scrollHeight;
+      }
+      log.removeAttribute("aria-busy");
+      submit.disabled = false;
+    };
+
+    toggle.addEventListener("click", () => setOpen(!panel.open));
+    find("close").addEventListener("click", () => setOpen(false));
+    panel.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
+    suggestions.addEventListener("click", (event) => {
+      if (event.target instanceof HTMLButtonElement) ask(event.target.textContent!.trim());
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const question = input.value.trim();
+      input.value = "";
+      ask(question);
+    });
+  }
+</script>

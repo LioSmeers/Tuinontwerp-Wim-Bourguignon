@@ -1,4 +1,5 @@
 ---
+import Chat from "../components/Chat.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import logo from "../../assets/Tuinontwerp-Wim-Bourguignon-logo-HD.png";
@@ -6,9 +7,9 @@ import servicePlantingImage from "../../assets/projecten/dienst-beplanting-borde
 import serviceTotalImage from "../../assets/projecten/dienst-totaalproject.jpg";
 import serviceDesignImage from "../../assets/projecten/dienst-ontwerp-plan.jpg";
 import projectTrapAsters from "../../assets/projecten/project-trap-asters.jpg";
-import projectPadPoort from "../../assets/projecten/project-pad-poort.jpg";
+import projectPadVerlichting from "../../assets/projecten/project-pad-verlichting.jpg";
+import projectPadZonnehoed from "../../assets/projecten/project-pad-zonnehoed.jpg";
 import projectHagenGazon from "../../assets/projecten/project-hagen-gazon.jpg";
-import projectBuxusDoorkijk from "../../assets/projecten/project-buxus-doorkijk.jpg";
 import projectModerneVoortuin from "../../assets/projecten/project-moderne-voortuin.jpg";
 import projectBloeiendeBorder from "../../assets/projecten/project-bloeiende-border.jpg";
 import projectPadBuxus from "../../assets/projecten/project-pad-buxus.jpg";
@@ -23,7 +24,7 @@ const services = [
   {
     title: "Tuinontwerp",
     image: serviceDesignImage,
-    alt: "Ontwerpplan van een privétuin door Tuinontwerp Wim Bourguignon",
+    alt: "Getekend tuinplan met stapstenen, gazon, borders en een rond terras",
     text: "Een doordacht ontwerp vertaalt uw wensen, woning en omgeving naar een helder plan met ritme, zichtlijnen en tijdloze rust."
   },
   {
@@ -35,21 +36,37 @@ const services = [
   {
     title: "Totaalproject",
     image: serviceTotalImage,
-    alt: "Natuurstenen pad met verlichting en borders langs een woning",
+    alt: "Houten terras met plantenbakken, verbena en een zithoek",
     text: "Van eerste schets tot oplevering wordt het volledige traject bewaakt, zodat ontwerp, materialen en uitvoering mooi samenvallen."
   }
 ];
 
-const projects = [
-  { image: projectTrapAsters, alt: "Kasseitrap met cortenstalen treden tussen asters en buxus" },
-  { image: projectPadPoort, alt: "Kasseipad naar een poort in de haag met een verlichte bol" },
-  { image: projectHagenGazon, alt: "Gazon omsloten door strak geschoren hagen en leilinden" },
-  { image: projectBuxusDoorkijk, alt: "Doorkijk tussen twee buxusbollen naar een gazon" },
-  { image: projectModerneVoortuin, alt: "Ingegroeide voortuin met grassen en vaste planten bij een moderne woning" },
-  { image: projectBloeiendeBorder, alt: "Bloeiende border met gaura en verbena" },
-  { image: projectPadBuxus, alt: "Natuurstenen pad tussen golvende buxusvormen" },
-  { image: projectBorderWeelderig, alt: "Weelderige border met vaste planten en heesters" },
-  { image: projectTerras, alt: "Terras met stalen plantenbakken en vaste planten" }
+// The first photo of each group is landscape: it spans the full width on small screens.
+const projectGroups = [
+  {
+    title: "Beplanting en groenaanleg",
+    photos: [
+      { image: projectModerneVoortuin, alt: "Voortuin met grassen en vaste planten bij een moderne woning" },
+      { image: projectBloeiendeBorder, alt: "Bloeiende border met gaura en verbena" },
+      { image: projectPadVerlichting, alt: "Natuurstenen pad met verlichting en borders langs een woning" }
+    ]
+  },
+  {
+    title: "Residentieel tuinonderhoud",
+    photos: [
+      { image: projectBorderWeelderig, alt: "Weelderige border met vaste planten en heesters" },
+      { image: projectTrapAsters, alt: "Kasseitrap met cortenstalen treden tussen asters en buxus" },
+      { image: projectPadBuxus, alt: "Natuurstenen pad tussen golvende buxusvormen" }
+    ]
+  },
+  {
+    title: "Totaalprojecten",
+    photos: [
+      { image: projectHagenGazon, alt: "Gazon omsloten door strak geschoren hagen en leilinden" },
+      { image: projectTerras, alt: "Terras met plantenbakken en vaste planten" },
+      { image: projectPadZonnehoed, alt: "Tegelpad langs een border met siergrassen en gele zonnehoed" }
+    ]
+  }
 ];
 ---
 
@@ -146,31 +163,35 @@ const projects = [
       <section class="projects-section" id="projecten" aria-labelledby="projecten-title">
         <div class="services-inner">
           <div class="projects-heading services-reveal">
-            <p class="section-kicker">PROJECTEN</p>
-            <h2 id="projecten-title">Tuinen die we ontwierpen en aanlegden.</h2>
+            <h2 id="projecten-title">Projecten</h2>
           </div>
 
-          <ul class="projects-grid">
-            {
-              projects.map((project, index) => (
-                <li class="project-item services-reveal" style={`--service-delay: ${(index % 3) * 100}ms`}>
-                  <img
-                    src={project.image.src}
-                    width={project.image.width}
-                    height={project.image.height}
-                    alt={project.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </li>
-              ))
-            }
-          </ul>
+          {
+            projectGroups.map((group) => (
+              <div class="projects-group">
+                <h3 class="services-reveal">{group.title}</h3>
+                <ul class="projects-grid">
+                  {group.photos.map((photo, index) => (
+                    <li class="project-item services-reveal" style={`--service-delay: ${index * 100}ms`}>
+                      <img
+                        src={photo.image.src}
+                        width={photo.image.width}
+                        height={photo.image.height}
+                        alt={photo.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
 
           <div class="before-after services-reveal">
             <div class="before-after-copy">
               <p class="section-kicker">VOOR EN NA</p>
-              <h3>Van aanplant tot ingegroeide tuin.</h3>
+              <h3>Van aanplant tot tuin in volle groei.</h3>
               <p>Dezelfde voortuin, kort na de aanplant en eens de beplanting zich gezet heeft.</p>
             </div>
             <div class="before-after-media">
@@ -185,7 +206,7 @@ const projects = [
                   <path pathLength="1" class="before-after-arrow-head" d="M22 60c3 3 7 6 10 9 2-5 5-9 8-12" />
                 </svg>
               </p>
-              <figure class="before-after-wipe" data-before-after tabindex="0" aria-label="Voor en na: beweeg over of tik op de foto om de ingegroeide tuin te zien">
+              <figure class="before-after-wipe" data-before-after tabindex="0" aria-label="Voor en na: beweeg over of tik op de foto om de tuin in volle groei te zien">
                 <div class="before-after-layer">
                   <img
                     src={beforeImage.src}
@@ -201,14 +222,14 @@ const projects = [
                     src={afterImage.src}
                     width={afterImage.width}
                     height={afterImage.height}
-                    alt="Dezelfde voortuin ingegroeid, met zonnehoed, verbena en siergrassen"
+                    alt="Dezelfde voortuin in volle groei, met zonnehoed, verbena en siergrassen"
                     loading="lazy"
                     decoding="async"
                   />
                 </div>
                 <div class="before-after-badge" aria-hidden="true">
                   <span class="before-after-state before-after-state-before">Voor · na aanplant</span>
-                  <span class="before-after-state before-after-state-after">Na · ingegroeid</span>
+                  <span class="before-after-state before-after-state-after">Na · in volle groei</span>
                 </div>
               </figure>
             </div>
@@ -264,9 +285,9 @@ const projects = [
               <span>E-mail</span>
               Wim.bourguignon@gmail.com
             </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Gotemstraat%2050%2C%203840%20Gotem">
+            <a href="https://www.google.com/maps/search/?api=1&query=Gotemstraat%2050%2C%203840%20Tongeren-Borgloon">
               <span>Adres</span>
-              Gotemstraat 50, 3840 Gotem
+              Gotemstraat 50, 3840 Tongeren-Borgloon
             </a>
           </address>
         </div>
@@ -299,8 +320,8 @@ const projects = [
         <address class="footer-contact">
           <a href="tel:+32474610212">+32 474 61 02 12</a>
           <a href="mailto:Wim.bourguignon@gmail.com">Wim.bourguignon@gmail.com</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=Gotemstraat%2050%2C%203840%20Gotem">
-            Gotemstraat 50, 3840 Gotem
+          <a href="https://www.google.com/maps/search/?api=1&query=Gotemstraat%2050%2C%203840%20Tongeren-Borgloon">
+            Gotemstraat 50, 3840 Tongeren-Borgloon
           </a>
         </address>
 
@@ -310,6 +331,7 @@ const projects = [
         </div>
       </div>
     </footer>
+    <Chat />
     <script>
       document.documentElement.classList.add("supports-reveal");
 

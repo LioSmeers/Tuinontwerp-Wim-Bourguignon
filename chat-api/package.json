@@ -1,0 +1,14 @@
+{
+  "name": "wim-chat-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "openai": "^7.79.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}
