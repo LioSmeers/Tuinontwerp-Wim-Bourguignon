@@ -1,0 +1,101 @@
+---
+import logo from "../../assets/Tuinontwerp-Wim-Bourguignon-logo-HD.png";
+import "../styles/global.css";
+
+const home = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Welke gegevens Tuinontwerp Wim Bourguignon verwerkt, waarom en hoelang." />
+    <link rel="icon" type="image/png" href={logo.src} />
+    <title>Privacyverklaring | Tuinontwerp Wim Bourguignon</title>
+  </head>
+  <body>
+    <main class="legal">
+      <a class="legal-logo" href={home} aria-label="Tuinontwerp Wim Bourguignon, naar de homepagina">
+        <img src={logo.src} width={logo.width} height={logo.height} alt="" />
+      </a>
+
+      <h1>Privacyverklaring</h1>
+      <p>Laatst bijgewerkt op 20 december 2026.</p>
+      <p>
+        Deze website plaatst geen cookies, houdt geen bezoekersstatistieken bij en heeft geen contactformulier.
+        Hieronder leest u welke gegevens er wel verwerkt worden.
+      </p>
+
+      <h2>Wie is verantwoordelijk?</h2>
+      <p>
+        Tuinontwerp Wim Bourguignon<br />
+        Gotemstraat 50, 3840 Tongeren-Borgloon<br />
+        Ondernemingsnummer BE 0836 636 777<br />
+        <a href="mailto:Wim.bourguignon@gmail.com">Wim.bourguignon@gmail.com</a><br />
+        <a href="tel:+32474610212">+32 474 61 02 12</a>
+      </p>
+
+      <h2>Als u de website bezoekt</h2>
+      <p>
+        De website staat op GitHub Pages. GitHub registreert het IP-adres van bezoekers om zijn dienst te beveiligen.
+        Dat steunt op ons gerechtvaardigd belang bij een veilige en bereikbare website.
+      </p>
+
+      <h2>Als u een vraag stelt aan Spriet</h2>
+      <p>
+        Spriet is een AI-assistent, geen mens. Uw vraag en het gesprek tot dan toe gaan via Cloudflare naar OpenAI, dat
+        het antwoord maakt. Dat gebeurt alleen als u zelf een vraag verstuurt, en steunt op ons gerechtvaardigd belang
+        om vragen van bezoekers snel te beantwoorden.
+      </p>
+      <ul>
+        <li>Wij bewaren uw gesprek niet en Wim kan het niet nalezen. Het verdwijnt als u de pagina sluit of herlaadt.</li>
+        <li>
+          OpenAI kan vragen en antwoorden tot 30 dagen bewaren om misbruik op te sporen, of langer als de wet dat vraagt
+          of als het nodig is om schade te voorkomen. OpenAI gebruikt ze standaard niet om zijn modellen te trainen.
+        </li>
+        <li>
+          Cloudflare gebruikt uw IP-adres om misbruik te beperken en houdt tijdelijk technische logs bij, zonder de
+          inhoud van uw gesprek.
+        </li>
+      </ul>
+      <p>
+        Deel in de chat geen persoonlijke of gevoelige gegevens. Spriet kan zich vergissen en neemt geen beslissingen
+        over u.
+      </p>
+
+      <h2>Als u belt, mailt of een WhatsApp-bericht stuurt</h2>
+      <p>
+        Dan gebruiken wij de gegevens die u zelf geeft, zoals uw naam, contactgegevens en informatie over uw tuin, om u te
+        antwoorden, een offerte te maken of een opdracht uit te voeren. Dat is nodig voor een overeenkomst met u, of om
+        die op uw vraag voor te bereiden. Mails komen binnen via Gmail van Google. WhatsApp is een dienst van Meta, met
+        een eigen privacybeleid.
+      </p>
+      <p>
+        Wij bewaren deze gegevens zolang dat nodig is om uw vraag of opdracht te behandelen. Facturen en boekhoudkundige
+        stukken bewaren wij zolang de wet dat verplicht.
+      </p>
+
+      <h2>Met wie delen wij gegevens?</h2>
+      <p>
+        Wij verkopen uw gegevens niet. Alleen de diensten hierboven verwerken ze, samen met BMA Studio, dat de website en
+        de chat beheert. GitHub, Cloudflare, OpenAI, Google en Meta kunnen gegevens buiten de Europese Unie verwerken,
+        onder meer in de Verenigde Staten. Hoe zij die doorgifte beschermen, staat in hun eigen privacyvoorwaarden.
+      </p>
+
+      <h2>Uw rechten</h2>
+      <p>
+        U mag uw gegevens opvragen, laten verbeteren, laten wissen of laten overdragen. U mag ook vragen om het gebruik
+        ervan te beperken, of er bezwaar tegen maken. Stuur daarvoor een mail naar
+        <a href="mailto:Wim.bourguignon@gmail.com">Wim.bourguignon@gmail.com</a>. U krijgt binnen een maand antwoord.
+      </p>
+      <p>
+        Bent u niet tevreden over ons antwoord, dan kunt u een klacht indienen bij de
+        <a href="https://www.gegevensbeschermingsautoriteit.be">Gegevensbeschermingsautoriteit</a>, Drukpersstraat 35,
+        1000 Brussel.
+      </p>
+
+      <p><a href={home}>Terug naar de website</a></p>
+    </main>
+  </body>
+</html>

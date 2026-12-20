@@ -1,5 +1,6 @@
 ---
 const endpoint = import.meta.env.PUBLIC_CHAT_URL;
+const privacy = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}privacy/`;
 ---
 
 {
@@ -14,7 +15,7 @@ const endpoint = import.meta.env.PUBLIC_CHAT_URL;
           </svg>
           <div class="chat-name">
             <h2 id="chat-title">Spriet</h2>
-            <p>Wims digitale tuinhulp. AI, kan fouten maken</p>
+            <p>Wims digitale tuinhulp. AI, kan fouten maken. <a href={privacy} target="_blank">Privacy</a></p>
           </div>
           <button class="chat-close" type="button" aria-label="Chat sluiten" data-chat-close>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>

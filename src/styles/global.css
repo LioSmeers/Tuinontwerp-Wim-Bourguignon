@@ -1700,6 +1700,11 @@ button {
   font-size: 0.8rem;
 }
 
+.chat-head a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .chat-close {
   display: grid;
   place-items: center;
@@ -1884,4 +1889,61 @@ button {
   body:has(.site-header:not(.is-scrolled)) .chat:not(:has([open])) .chat-toggle {
     visibility: hidden;
   }
+}
+
+.legal {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem var(--page-gutter) 5rem;
+  line-height: 1.7;
+}
+
+.legal-logo {
+  display: block;
+  width: 11rem;
+  margin-bottom: 3rem;
+}
+
+.legal-logo img {
+  width: 100%;
+  height: auto;
+}
+
+.legal h1,
+.legal h2 {
+  color: var(--color-green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.legal h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+}
+
+.legal h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+.legal li + li {
+  margin-top: 0.6rem;
+}
+
+.legal p a {
+  color: var(--color-green);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.legal a:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 4px;
+}
+
+/* Anders bedekt de chatknop onderaan de laatste footerlink. */
+body:has(.chat) .site-footer {
+  padding-bottom: 6rem;
 }
