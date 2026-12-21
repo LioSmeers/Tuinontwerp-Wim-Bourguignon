@@ -9,7 +9,7 @@ import serviceDesignImage from "../../assets/projecten/dienst-ontwerp-plan.jpg";
 import projectTrapAsters from "../../assets/projecten/project-trap-asters.jpg";
 import projectPadVerlichting from "../../assets/projecten/project-pad-verlichting.jpg";
 import projectPadZonnehoed from "../../assets/projecten/project-pad-zonnehoed.jpg";
-import projectHagenGazon from "../../assets/projecten/project-hagen-gazon.jpg";
+import projectBetontrap from "../../assets/projecten/project-betontrap.jpg";
 import projectModerneVoortuin from "../../assets/projecten/project-moderne-voortuin.jpg";
 import projectBloeiendeBorder from "../../assets/projecten/project-bloeiende-border.jpg";
 import projectPadBuxus from "../../assets/projecten/project-pad-buxus.jpg";
@@ -62,7 +62,7 @@ const projectGroups = [
   {
     title: "Totaalprojecten",
     photos: [
-      { image: projectHagenGazon, alt: "Gazon omsloten door strak geschoren hagen en leilinden" },
+      { image: projectBetontrap, alt: "Brede betonnen trap tussen terras en hoger gelegen tuin, met jonge beplanting", position: "92% center" },
       { image: projectTerras, alt: "Terras met plantenbakken en vaste planten" },
       { image: projectPadZonnehoed, alt: "Tegelpad langs een border met siergrassen en gele zonnehoed" }
     ]
@@ -178,6 +178,7 @@ const projectGroups = [
                         width={photo.image.width}
                         height={photo.image.height}
                         alt={photo.alt}
+                        style={photo.position && `object-position: ${photo.position}`}
                         loading="lazy"
                         decoding="async"
                       />
